@@ -4,8 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="referrer" content="no-referrer">
-<link rel="canonical" href="https://faireeh.github.io/sign-up/">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'sha256-lcq6aZ74vwcUwNP4/UOVQrO6csfO6wUONsXMo1SSLYM='; img-src data: https://faireeh.github.io; frame-src https://form.jotform.com https://submit.jotform.com; form-action 'none'; base-uri 'none'; object-src 'none'">
+<link rel="canonical" href="https://faireeh.github.io/SignUp-LogIn/">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'sha256-XxE8ztk3AeVyIQwNKhyMHywVe+1r1V/ZgZGbc6SDIBI='; img-src data: https://faireeh.github.io; frame-src https://form.jotform.com https://submit.jotform.com https://script.google.com https://script.googleusercontent.com; form-action 'none'; base-uri 'none'; object-src 'none'">
 <title>Membership | FAIREEH</title>
 <style>
 :root{
@@ -98,6 +98,21 @@ footer span{font-weight:400;margin-left:14px;color:var(--sub)}
  .live .alternative{margin:-10px 0 10px}
  .live .alternative a{padding:10px 0}
 }
+#memberFrame {display:block;width:100%;border:0;background:white}
+#loginNotice {margin:0 0 12px;color:var(--sub)}
+#loginNotice:empty {display:none}
+#signOut {display:flex;align-items:center;gap:8px;padding:9px 15px;font:600 15px/1.3 Arial,Helvetica,sans-serif;border:1px solid var(--line);border-radius:8px;background:white;color:var(--navy);cursor:pointer}
+#signOut:hover {background:#f0f8f9;border-color:var(--teal)}
+#signOut:disabled {cursor:wait}
+.authenticated .photo,.authenticated .switch {display:none}
+.authenticated .split {display:block;width:min(1200px,94%);padding:26px 0 40px}
+@media(max-width:590px) {
+  .authenticated .global{gap:12px}
+  .authenticated .global a:first-child{display:none}
+  .authenticated #signOut{padding:8px 10px;font-size:14px}
+  .authenticated .split{width:100%;padding:10px 0 24px}
+}
+@media(max-width:365px){.authenticated .global a{display:none}}
 
 </style>
 </head>
@@ -109,6 +124,7 @@ footer span{font-weight:400;margin-left:14px;color:var(--sub)}
     <nav class="global" aria-label="Main navigation">
       <a href="https://faireeh.github.io/">Home</a>
       <a href="https://faireeh.github.io/membership/" aria-current="location">Membership</a>
+      <button type="button" id="signOut" hidden>Log Out</button>
     </nav>
   </div>
 </header>
@@ -123,39 +139,32 @@ footer span{font-weight:400;margin-left:14px;color:var(--sub)}
   </aside>
   <div class="account">
 
-    <section id="welcome" hidden aria-labelledby="access-title">
-      <h1 id="access-title">Member access</h1>
-      <p class="lead">Join FAIREEH or log in to view your profile and membership level.</p>
-      <div class="choices">
-        <a class="primary" href="#signup">Sign Up <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15m-6-6 6 6-6 6"/></svg></a>
-        <a class="secondary" href="https://script.google.com/macros/s/AKfycbwT51Oy0DG9BL0L8vWuHG0nVFwYLDM31Lxbl8lP9_8VnvVX1AmE3dLMHoAamOSnnjkV/exec">Log In <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15m-6-6 6 6-6 6"/></svg></a>
-      </div>
-    </section>
     <div id="workspace">
       <nav class="switch" aria-label="Membership options">
         <a href="#signup" id="joinLink" aria-current="page">
           <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="7" r="3.6"/><path d="M2.5 20v-1a6.5 5 0 0 1 6.5-5q3.2 0 5.1 1.9M18.5 8v7m-3.5-3.5h7"/></svg>
           Sign Up
         </a>
-        <a href="https://script.google.com/macros/s/AKfycbwT51Oy0DG9BL0L8vWuHG0nVFwYLDM31Lxbl8lP9_8VnvVX1AmE3dLMHoAamOSnnjkV/exec" id="loginLink">
+        <a href="#login" id="loginLink">
           <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 3h5a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-5M3 12h12M10 7l5 5-5 5"/></svg>
           Log In
         </a>
       </nav>
-            <section id="signupPanel" aria-label="Sign Up">
+      <section id="signupPanel" aria-label="Sign Up">
         <p class="alternative"><a href="https://form.jotform.com/263091527250453" target="_blank" rel="noopener noreferrer">Open the registration form in a new tab ↗</a></p>
         <div class="registration">
-          <iframe id="signupFrame" data-entry="signup" title="FAIREEH membership registration" data-src="https://form.jotform.com/263091527250453" height="1410" referrerpolicy="no-referrer"></iframe>
+          <iframe id="signupFrame" title="FAIREEH membership registration" data-src="https://form.jotform.com/263091527250453" height="1410" referrerpolicy="no-referrer"></iframe>
         </div>
         <p class="hint">New members can log in a few minutes after registering.</p>
       </section>
-      <section id="loginPanel" hidden>
-        <h1>Log in to FAIREEH</h1>
-        <p class="lead">Use your registered email to get a sign-in code.</p>
-        <a href="https://script.google.com/macros/s/AKfycbwT51Oy0DG9BL0L8vWuHG0nVFwYLDM31Lxbl8lP9_8VnvVX1AmE3dLMHoAamOSnnjkV/exec" class="primary">Continue to Log In <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15m-6-6 6 6-6 6"/></svg></a>
+      <section id="loginPanel" hidden aria-label="Member access">
+        <p id="loginNotice" role="status"></p>
+        <p id="fallback" hidden><a href="https://script.google.com/macros/s/AKfycbwT51Oy0DG9BL0L8vWuHG0nVFwYLDM31Lxbl8lP9_8VnvVX1AmE3dLMHoAamOSnnjkV/exec" target="_blank" rel="noopener noreferrer">Open the member login in a new tab ↗</a></p>
+        <iframe id="memberFrame" title="FAIREEH member login" height="390" data-src="https://script.google.com/macros/s/AKfycbwT51Oy0DG9BL0L8vWuHG0nVFwYLDM31Lxbl8lP9_8VnvVX1AmE3dLMHoAamOSnnjkV/exec?page=member-embed" referrerpolicy="no-referrer" hidden></iframe>
       </section>
       <noscript>
-        <style>.registration,.hint{display:none}</style>
+        <style>.registration,.hint,.switch{display:none}</style>
+        <p><a href="https://script.google.com/macros/s/AKfycbwT51Oy0DG9BL0L8vWuHG0nVFwYLDM31Lxbl8lP9_8VnvVX1AmE3dLMHoAamOSnnjkV/exec">Log in to FAIREEH</a></p>
       </noscript>
 
     </div>
@@ -167,58 +176,128 @@ footer span{font-weight:400;margin-left:14px;color:var(--sub)}
 <script>
 (() => {
   'use strict';
-  const frame = document.getElementById('signupFrame');
-  const form = new URL(frame.dataset.src);
-  const directEntry = frame.dataset.entry === 'signup';
-  const submitOrigin = 'https://submit.jotform.com';
-  const formId = form.pathname.split('/').pop();
-  const login = document.getElementById('loginLink');
-  const join = document.getElementById('joinLink');
-  const show = (id, yes) => { document.getElementById(id).hidden = !yes; };
+  const byId = id => document.getElementById(id);
+  const join = byId('joinLink'), login = byId('loginLink');
+  const registration = byId('signupFrame'), member = byId('memberFrame');
+  const signOut = byId('signOut'), note = byId('loginNotice'), fallback = byId('fallback');
+  const form = new URL(registration.dataset.src);
+  const memberOrigin = 'https://n-giwi2re5nljotfn4qtzncsc67itaxyi53aju5mq-0lu-script.googleusercontent.com';
+  let port, timer, signedIn = false, signingOut = false, attached = false;
 
-  // Only accept a bounded height from this specific Jotform instance.
-  // The parent never reads or forwards fields, session data, or form submissions.
-  window.addEventListener('message', event => {
-    if (!frame.contentWindow || event.source !== frame.contentWindow ||
-        (event.origin !== form.origin && event.origin !== submitOrigin) ||
-        typeof event.data !== 'string') return;
-    const m = /^setHeight:(\d{2,4}):(\d+)(?::.*)?$/.exec(event.data);
-    if (!m || m[2] !== formId) return;
-    const height = Number(m[1]);
-    if (height >= 120 && height <= 4800) frame.height = String(height + 8);
-  });
-
+  function resetFrame() {
+    clearTimeout(timer);
+    port?.close();
+    port = null;
+    attached = false;
+    member.hidden = true;
+    member.removeAttribute('src');
+    member.removeAttribute('srcdoc');
+    member.height = '390';
+    fallback.hidden = true;
+  }
+  function openFrame() {
+    if (attached) return;
+    if (window.self !== window.top) {
+      note.textContent = 'Open the membership page directly to log in.';
+      fallback.hidden = false;
+      return;
+    }
+    attached = true;
+    note.textContent = 'Loading sign-in…';
+    timer = setTimeout(() => {
+      note.textContent = 'Sign-in is taking longer than expected.';
+      fallback.hidden = false;
+    }, 14000);
+    member.src = member.dataset.src;
+  }
+  function setDashboard(yes) {
+    signedIn = yes;
+    document.body.classList.toggle('authenticated', yes);
+    signOut.hidden = !yes;
+    document.title = (yes ? 'Member Dashboard' : 'Log In') + ' | FAIREEH';
+    member.title = yes ? 'FAIREEH member dashboard' : 'FAIREEH member login';
+    window.scrollTo(0, 0);
+  }
+  function endSession() {
+    if (signingOut || !port) return;
+    signingOut = true;
+    signOut.disabled = true;
+    signOut.textContent = 'Logging out…';
+    port.postMessage({type:'logout'});
+  }
   function render() {
-    const route = location.hash.toLowerCase();
-    const register = route === '#signup' || (directEntry && (route === '' || route === '#main'));
-    const signIn = route === '#login';
-    show('welcome', !register && !signIn);
-    show('workspace', register || signIn);
-    show('signupPanel', register);
-    show('loginPanel', signIn);
-    const active = signIn ? login : join;
+    const signIn = location.hash.toLowerCase() === '#login';
+    if (signedIn) {
+      if (!signIn) endSession();
+      return;
+    }
+    byId('signupPanel').hidden = signIn;
+    byId('loginPanel').hidden = !signIn;
     for (const link of [login, join]) {
-      if (link === active) link.setAttribute('aria-current', 'page');
+      if (link === (signIn ? login : join)) link.setAttribute('aria-current', 'page');
       else link.removeAttribute('aria-current');
     }
-    document.title = (register ? 'Sign Up' : signIn ? 'Log In' : 'Membership') + ' | FAIREEH';
-    if (register && !frame.hasAttribute('src')) {
-      // The separate connected preview opens the narrow form on its own.
-      // Keep both tabs available on the main membership page at every width.
-      if (!directEntry && window.self === window.top && window.matchMedia('(max-width: 700px)').matches) {
-        window.location.replace(form.href);
-        return;
-      }
-      frame.src = form.href;
+    document.title = (signIn ? 'Log In' : 'Sign Up') + ' | FAIREEH';
+    if (signIn) openFrame();
+    else {
+      if (attached) resetFrame();
+      if (!registration.hasAttribute('src')) registration.src = form.href;
     }
-    // The deployed Apps Script accepts sign-in as a top-level page only.
-    // Do not forward arbitrary URL parameters or choose a redirect from user input.
-    if (signIn && window.self === window.top) window.location.replace(login.href);
   }
+
+  function receive(event) {
+    const data = event.data;
+    if (event.target !== port || !data) return;
+    if (data.type === 'size' && Number.isInteger(data.height)) {
+      member.height = String(Math.max(180, Math.min(9000, data.height + 4)));
+    } else if (data.type === 'ready') {
+      clearTimeout(timer);
+      note.textContent = '';
+      fallback.hidden = true;
+      member.hidden = false;
+    } else if (data.type === 'dashboard' && !signingOut) {
+      setDashboard(true);
+      member.focus({preventScroll:true});
+    } else if (data.type === 'logout-failed') {
+      signingOut = false;
+      signOut.disabled = false;
+      signOut.textContent = 'Retry logout';
+    } else if (data.type === 'signed-out' || data.type === 'restart') {
+      resetFrame();
+      setDashboard(false);
+      signOut.disabled = signingOut = false;
+      signOut.textContent = 'Log Out';
+      render();
+    }
+  }
+  window.addEventListener('message', event => {
+    if (event.source === registration.contentWindow &&
+        (event.origin === form.origin || event.origin === 'https://submit.jotform.com') &&
+        typeof event.data === 'string') {
+      const m = /^setHeight:(\d{2,4}):(\d+)(?::.*)?$/.exec(event.data);
+      if (m && m[2] === form.pathname.split('/').pop() && +m[1] >= 120 && +m[1] <= 4800)
+        registration.height = String(+m[1] + 8);
+      return;
+    }
+    // Apps Script uses sandboxFrame, with userHtmlFrame nested inside it.
+    // Accept only the pinned application origin within our own login frame.
+    if (!attached || port || window.top !== window || event.origin !== memberOrigin ||
+        !event.source?.parent || !member.contentWindow ||
+        (event.source.parent !== member.contentWindow && event.source.parent.parent !== member.contentWindow) ||
+        event.data?.type !== 'FAIREEH_MEMBER_CONNECT_V1' || event.ports.length !== 1) return;
+    port = event.ports[0];
+    port.onmessage = receive;
+    port.postMessage({type:'accept'});
+  });
+  window.addEventListener('pagehide', () => {
+    if (attached) { member.hidden = true; document.body.classList.remove('authenticated'); }
+  });
+  window.addEventListener('pageshow', e => { if (e.persisted) location.reload(); });
+  signOut.addEventListener('click', endSession);
   window.addEventListener('hashchange', render);
-  document.querySelector('.skip').addEventListener('click', event => {
-    event.preventDefault();
-    document.querySelector('main').focus();
+  document.querySelector('.skip').addEventListener('click', e => {
+    e.preventDefault();
+    byId('main').focus();
   });
   render();
 })();
