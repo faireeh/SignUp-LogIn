@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="referrer" content="no-referrer">
 <link rel="canonical" href="https://faireeh.github.io/SignUp-LogIn/">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'sha256-XxE8ztk3AeVyIQwNKhyMHywVe+1r1V/ZgZGbc6SDIBI='; img-src data: https://faireeh.github.io; frame-src https://form.jotform.com https://submit.jotform.com https://script.google.com https://script.googleusercontent.com; form-action 'none'; base-uri 'none'; object-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'sha256-uqXSi2i8COFTGuojwqi2ewqY+UMfPr580RHKwEawJPI='; img-src data: https://faireeh.github.io; frame-src https://form.jotform.com https://submit.jotform.com https://script.google.com https://script.googleusercontent.com; form-action 'none'; base-uri 'none'; object-src 'none'">
 <title>Membership | FAIREEH</title>
 <style>
 :root{
@@ -183,11 +183,21 @@ footer span{font-weight:400;margin-left:14px;color:var(--sub)}
   const form = new URL(registration.dataset.src);
   const memberOrigin = 'https://n-giwi2re5nljotfn4qtzncsc67itaxyi53aju5mq-0lu-script.googleusercontent.com';
   let port, timer, signedIn = false, signingOut = false, attached = false;
+  let lastWidth = 0;
+  function shareWidth() {
+    const width = member.clientWidth;
+    if (!port || member.hidden || !width || width === lastWidth) return;
+    lastWidth = width;
+    port.postMessage({type:'width',width});
+  }
+  if (window.ResizeObserver) new ResizeObserver(shareWidth).observe(member);
+  else window.addEventListener('resize', shareWidth);
 
   function resetFrame() {
     clearTimeout(timer);
     port?.close();
     port = null;
+    lastWidth = 0;
     attached = false;
     member.hidden = true;
     member.removeAttribute('src');
@@ -216,6 +226,7 @@ footer span{font-weight:400;margin-left:14px;color:var(--sub)}
     signOut.hidden = !yes;
     document.title = (yes ? 'Member Dashboard' : 'Log In') + ' | FAIREEH';
     member.title = yes ? 'FAIREEH member dashboard' : 'FAIREEH member login';
+    shareWidth();
     window.scrollTo(0, 0);
   }
   function endSession() {
@@ -255,6 +266,7 @@ footer span{font-weight:400;margin-left:14px;color:var(--sub)}
       note.textContent = '';
       fallback.hidden = true;
       member.hidden = false;
+      shareWidth();
     } else if (data.type === 'dashboard' && !signingOut) {
       setDashboard(true);
       member.focus({preventScroll:true});
