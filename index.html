@@ -3,39 +3,225 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>FAIREEH - Sign-In / Log-In</title>
+<meta name="referrer" content="no-referrer">
+<link rel="canonical" href="https://faireeh.github.io/sign-up/">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'sha256-lcq6aZ74vwcUwNP4/UOVQrO6csfO6wUONsXMo1SSLYM='; img-src data: https://faireeh.github.io; frame-src https://form.jotform.com https://submit.jotform.com; form-action 'none'; base-uri 'none'; object-src 'none'">
+<title>Membership | FAIREEH</title>
 <style>
+:root{
+  color-scheme:light;
+  --navy:#0b2c4a;--blue:#073b5c;--teal:#087f8c;--line:#d6e2e7;
+  --body:#203e52;--sub:#4b6677;
+  font-family:Arial,Helvetica,sans-serif;color:var(--body);background:white;
+  -webkit-text-size-adjust:100%;
+}
 *{box-sizing:border-box}
-body{margin:0;font-family:Arial,Helvetica,sans-serif;color:#222;background:#fff;font-size:17px;line-height:1.65}
-.hero-photo{height:180px;background:#073b5c url('https://faireeh.github.io/assets/bf5d3f58b969c269.jpg') center/cover no-repeat;display:flex;align-items:center;justify-content:center;text-align:center}
-.hero-photo h1{color:#fff;font-size:42px;margin:0;text-shadow:0 2px 10px rgba(0,0,0,.45);padding:0 20px}
-nav{border-bottom:1px solid #d9e2ec;background:#fff}
-.nav-inner{max-width:1100px;margin:auto;padding:12px 20px;display:flex;flex-wrap:wrap;gap:10px 22px;align-items:center}
-.nav-inner a{color:#073b5c;text-decoration:none;font-weight:700;font-size:16px}
-.nav-inner a:hover{color:#087f8c}
-.nav-sub{flex-basis:100%;padding-left:22px;border-left:3px solid #087f8c}
-.nav-sub a{font-weight:600;color:#087f8c}
-main{max-width:900px;margin:0 auto;padding:42px 22px 64px;text-align:center}
-p{margin:0 0 18px}
-.btn{display:inline-block;background:#073b5c;color:#fff;padding:13px 28px;border-radius:7px;text-decoration:none;font-weight:700;margin:8px 6px 0}
-.btn:hover{background:#087f8c}
-@media(max-width:640px){.hero-photo{height:150px}.hero-photo h1{font-size:34px}}
+body,h1,p{margin:0}
+body{font-size:16px;line-height:1.5;display:flex;flex-direction:column;min-height:100vh}
+[hidden]{display:none!important}
+a{color:var(--teal);text-underline-offset:4px}
+a,button,input,select{-webkit-tap-highlight-color:transparent}
+a:hover{color:var(--navy)}
+:focus-visible{outline:3px solid #078798;outline-offset:4px}
+.skip{position:absolute;z-index:2;top:-120px;left:4%;background:white;padding:12px}
+.skip:focus{top:6px}
+.container{width:min(1140px,90%);margin-inline:auto}
+.masthead{border-bottom:1px solid var(--line)}
+.row,.global,.global a,.switch,.switch a,.primary,.secondary{display:flex;align-items:center}
+.row{justify-content:space-between;min-height:76px}
+.brand{font-size:28px;line-height:1;color:#123a5f;font-weight:800;letter-spacing:.08em;text-decoration:none}
+.global{align-self:stretch;gap:34px}
+.global a{align-self:stretch;color:var(--blue);text-decoration:none;font-weight:600;font-size:16px;position:relative}
+.global a:hover,.global [aria-current]{color:var(--teal)}
+.global [aria-current]::after,.switch [aria-current]::after{content:"";position:absolute;bottom:-1px;left:0;right:0;height:3px;background:#0a999e}
+.split{display:grid;grid-template-columns:minmax(0, .85fr) minmax(0,1.15fr);gap:clamp(38px,6.2vw,86px);padding:clamp(28px,3.7vw,56px) 0 60px;flex:1;align-items:start}
+.split:focus{outline:none}
+.photo{position:sticky;top:24px;isolation:isolate;border-radius:16px;overflow:hidden;min-height:470px;height:clamp(500px,calc(100svh - 180px),742px);display:flex;align-items:end;background:#0b2c4a;color:white}
+.photo img,.photo::after{position:absolute;inset:0;width:100%;height:100%;z-index:-2}
+.photo img{object-fit:cover;object-position:51% 50%}
+.photo::after{content:"";z-index:-1;background:linear-gradient(180deg,rgba(9,38,58,0) 25%,rgba(9,38,58,.16) 47%,rgba(5,35,57,.87) 83%,rgba(6,33,56,.97))}
+.caption{padding:clamp(26px,3vw,42px)}
+.bar{background:#54d5cc;height:4px;width:44px;margin-bottom:18px}
+.title{font-size:clamp(36px,3.5vw,48px);font-weight:700;letter-spacing:-.035em;line-height:1.1}
+.mission{font-size:clamp(16px,1.45vw,19px);line-height:1.55;color:#f1fcff;margin-top:16px;max-width:35ch;text-wrap:pretty}
+.account{min-width:0;padding-top:1px}
+.switch{border-bottom:1px solid #cbdde3;margin-bottom:30px;gap:36px}
+.switch a{position:relative;text-decoration:none;justify-content:center;gap:9px;padding:10px 3px 15px;font-size:17px;color:#496373;font-weight:600}
+.switch [aria-current],.switch a:hover{color:var(--teal)}
+.switch svg,.primary svg,.secondary svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.85;stroke-linejoin:round;stroke-linecap:round}
+h1{font-size:clamp(30px,3vw,38px);font-weight:700;line-height:1.16;color:var(--navy);letter-spacing:-.032em;text-wrap:balance}
+.lead{color:var(--sub);line-height:1.55;margin:10px 0 26px;max-width:54ch}
+.primary,.secondary{border:1px solid var(--navy);background:var(--navy);color:white;text-decoration:none;cursor:pointer;font:600 16px/1.25 Arial,Helvetica,sans-serif;min-height:50px;padding:13px 24px;border-radius:9px;justify-content:center;gap:12px;transition:background-color .14s}
+.secondary{background:white;color:var(--navy)}
+.primary:hover,.secondary:hover{color:white;background:var(--teal);border-color:var(--teal)}
+.choices{display:flex;gap:14px;flex-wrap:wrap}
+.choices a{min-width:144px}
+.account:has(#welcome:not([hidden])){align-self:center;padding-bottom:28px}
+footer{border-top:1px solid var(--line);padding:24px 0;color:var(--navy);font-size:14px;font-weight:700}
+footer span{font-weight:400;margin-left:14px;color:var(--sub)}
+@media(min-width:901px) and (max-width:1100px){
+  .split{grid-template-columns:minmax(0,.73fr) minmax(0,1.27fr);gap:4%}
+  .caption{padding:26px}
+  .title{font-size:34px}
+}
+@media(max-width:900px){
+  .row{min-height:68px}.split{display:block;width:min(680px,92%);padding-top:24px}
+  .photo{height:175px;min-height:0;position:relative;top:0;margin-bottom:22px;border-radius:12px;align-items:center}
+  .photo::after{background:linear-gradient(95deg,#051f38dc,rgba(5,31,56,.57) 62%,rgba(5,31,56,.13))}
+  .caption{padding:24px 28px}.bar{width:32px;height:3px;margin-bottom:10px}
+  .title{font-size:36px}.mission{font-size:15px;max-width:45ch;margin-top:8px;line-height:1.45}
+  .switch{margin-bottom:24px}.switch a{flex:1;padding:11px 0 14px}
+  .switch{gap:0}.account{padding-top:0}#welcome{padding:10px 0}
+}
+@media(max-width:560px){
+  .container{width:calc(100% - 36px)}
+  .row{min-height:62px}.global{gap:16px}.global a{font-size:14px}.brand{font-size:21px}
+  .split{padding:18px 0 36px}
+  .photo{height:118px;margin-bottom:16px;align-items:flex-end}
+  .title{font-size:30px}.caption{padding:20px 21px}.mission{display:none}
+  .switch a{font-size:16px;padding:9px 0 13px}.switch{margin-bottom:22px}
+  .switch svg{width:18px;height:18px}h1{font-size:28px}
+  .lead{font-size:15px;margin:8px 0 22px}
+  .choices a{min-width:0;flex:1;padding:12px}.choices{gap:10px}
+  footer{font-size:13px}footer span{display:block;margin:6px 0 0}
+}
+@media(max-width:360px){.global{gap:12px}.brand{font-size:19px}.global a{font-size:13px}.container{width:calc(100% - 28px)}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+.live .alternative,.live .hint{color:var(--sub);font-size:14px;line-height:1.5}
+.live .alternative{margin:-9px 0 18px}
+.live .alternative a{display:inline-block;font-weight:600;text-decoration-thickness:1px}
+.live .hint{margin:16px 0 0}
+.registration{border-radius:12px;background:#f5f6f6;overflow:hidden}
+.registration iframe{display:block;width:100%;border:0}
+.live #loginPanel .primary{width:fit-content}
+@media(max-width:700px){
+ .live .alternative{margin:-10px 0 10px}
+ .live .alternative a{padding:10px 0}
+}
+
 </style>
 </head>
-<body>
-<header class="hero-photo"><h1>Sign-In / Log-In</h1></header>
-<nav aria-label="Main navigation">
-  <div class="nav-inner">
-    <a href="https://faireeh.github.io/">Home</a>
-    <a href="https://faireeh.github.io/membership/">Membership</a>
-    <div class="nav-sub"><span aria-hidden="true">└ </span><a href="./" aria-current="page">Sign-In</a></div>
+<body class="live">
+<a href="#main" class="skip">Skip to content</a>
+<header class="masthead">
+  <div class="container row">
+    <a class="brand" aria-label="FAIREEH home" href="https://faireeh.github.io/">FAIREEH</a>
+    <nav class="global" aria-label="Main navigation">
+      <a href="https://faireeh.github.io/">Home</a>
+      <a href="https://faireeh.github.io/membership/" aria-current="location">Membership</a>
+    </nav>
   </div>
-</nav>
-<main>
-  <p>Join FAIREEH or sign in to view your profile and membership level.</p>
-  <p>New member? Create your account first. Your account may take a few minutes to become available for sign-in.</p>
-  <a class="btn" href="https://sites.google.com/view/member-sign-up/faireeh-sign-up">Sign Up</a>
-  <a class="btn" href="https://sites.google.com/view/member-sign-up/faireeh-log-in">Log In</a>
+</header>
+<main class="container split" id="main" tabindex="-1">
+  <aside class="photo" aria-label="FAIREEH Membership">
+    <img src="https://faireeh.github.io/assets/bf5d3f58b969c269.jpg" alt="" fetchpriority="high" width="2048" height="1611">
+    <div class="caption">
+      <div class="bar"></div>
+      <p class="title">Membership</p>
+      <p class="mission">Join a global community working toward equitable access to education and healthcare.</p>
+    </div>
+  </aside>
+  <div class="account">
+
+    <section id="welcome" hidden aria-labelledby="access-title">
+      <h1 id="access-title">Member access</h1>
+      <p class="lead">Join FAIREEH or log in to view your profile and membership level.</p>
+      <div class="choices">
+        <a class="primary" href="#signup">Sign Up <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15m-6-6 6 6-6 6"/></svg></a>
+        <a class="secondary" href="https://script.google.com/macros/s/AKfycbwT51Oy0DG9BL0L8vWuHG0nVFwYLDM31Lxbl8lP9_8VnvVX1AmE3dLMHoAamOSnnjkV/exec">Log In <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15m-6-6 6 6-6 6"/></svg></a>
+      </div>
+    </section>
+    <div id="workspace">
+      <nav class="switch" aria-label="Membership options">
+        <a href="#signup" id="joinLink" aria-current="page">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="7" r="3.6"/><path d="M2.5 20v-1a6.5 5 0 0 1 6.5-5q3.2 0 5.1 1.9M18.5 8v7m-3.5-3.5h7"/></svg>
+          Sign Up
+        </a>
+        <a href="https://script.google.com/macros/s/AKfycbwT51Oy0DG9BL0L8vWuHG0nVFwYLDM31Lxbl8lP9_8VnvVX1AmE3dLMHoAamOSnnjkV/exec" id="loginLink">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 3h5a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-5M3 12h12M10 7l5 5-5 5"/></svg>
+          Log In
+        </a>
+      </nav>
+            <section id="signupPanel" aria-label="Sign Up">
+        <p class="alternative"><a href="https://form.jotform.com/263091527250453" target="_blank" rel="noopener noreferrer">Open the registration form in a new tab ↗</a></p>
+        <div class="registration">
+          <iframe id="signupFrame" data-entry="signup" title="FAIREEH membership registration" data-src="https://form.jotform.com/263091527250453" height="1410" referrerpolicy="no-referrer"></iframe>
+        </div>
+        <p class="hint">New members can log in a few minutes after registering.</p>
+      </section>
+      <section id="loginPanel" hidden>
+        <h1>Log in to FAIREEH</h1>
+        <p class="lead">Use your registered email to get a sign-in code.</p>
+        <a href="https://script.google.com/macros/s/AKfycbwT51Oy0DG9BL0L8vWuHG0nVFwYLDM31Lxbl8lP9_8VnvVX1AmE3dLMHoAamOSnnjkV/exec" class="primary">Continue to Log In <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15m-6-6 6 6-6 6"/></svg></a>
+      </section>
+      <noscript>
+        <style>.registration,.hint{display:none}</style>
+      </noscript>
+
+    </div>
+  </div>
 </main>
+<footer>
+  <div class="container">FAIREEH <span>Foundation for AI Rights and Equity of Education and Healthcare</span></div>
+</footer>
+<script>
+(() => {
+  'use strict';
+  const frame = document.getElementById('signupFrame');
+  const form = new URL(frame.dataset.src);
+  const directEntry = frame.dataset.entry === 'signup';
+  const submitOrigin = 'https://submit.jotform.com';
+  const formId = form.pathname.split('/').pop();
+  const login = document.getElementById('loginLink');
+  const join = document.getElementById('joinLink');
+  const show = (id, yes) => { document.getElementById(id).hidden = !yes; };
+
+  // Only accept a bounded height from this specific Jotform instance.
+  // The parent never reads or forwards fields, session data, or form submissions.
+  window.addEventListener('message', event => {
+    if (!frame.contentWindow || event.source !== frame.contentWindow ||
+        (event.origin !== form.origin && event.origin !== submitOrigin) ||
+        typeof event.data !== 'string') return;
+    const m = /^setHeight:(\d{2,4}):(\d+)(?::.*)?$/.exec(event.data);
+    if (!m || m[2] !== formId) return;
+    const height = Number(m[1]);
+    if (height >= 120 && height <= 4800) frame.height = String(height + 8);
+  });
+
+  function render() {
+    const route = location.hash.toLowerCase();
+    const register = route === '#signup' || (directEntry && (route === '' || route === '#main'));
+    const signIn = route === '#login';
+    show('welcome', !register && !signIn);
+    show('workspace', register || signIn);
+    show('signupPanel', register);
+    show('loginPanel', signIn);
+    const active = signIn ? login : join;
+    for (const link of [login, join]) {
+      if (link === active) link.setAttribute('aria-current', 'page');
+      else link.removeAttribute('aria-current');
+    }
+    document.title = (register ? 'Sign Up' : signIn ? 'Log In' : 'Membership') + ' | FAIREEH';
+    if (register && !frame.hasAttribute('src')) {
+      // The separate connected preview opens the narrow form on its own.
+      // Keep both tabs available on the main membership page at every width.
+      if (!directEntry && window.self === window.top && window.matchMedia('(max-width: 700px)').matches) {
+        window.location.replace(form.href);
+        return;
+      }
+      frame.src = form.href;
+    }
+    // The deployed Apps Script accepts sign-in as a top-level page only.
+    // Do not forward arbitrary URL parameters or choose a redirect from user input.
+    if (signIn && window.self === window.top) window.location.replace(login.href);
+  }
+  window.addEventListener('hashchange', render);
+  document.querySelector('.skip').addEventListener('click', event => {
+    event.preventDefault();
+    document.querySelector('main').focus();
+  });
+  render();
+})();
+</script>
 </body>
 </html>
