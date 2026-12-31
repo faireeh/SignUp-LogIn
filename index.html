@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="referrer" content="no-referrer">
 <link rel="canonical" href="https://faireeh.github.io/SignUp-LogIn/">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'sha256-uqXSi2i8COFTGuojwqi2ewqY+UMfPr580RHKwEawJPI='; img-src data: https://faireeh.github.io; frame-src https://form.jotform.com https://submit.jotform.com https://script.google.com https://script.googleusercontent.com; form-action 'none'; base-uri 'none'; object-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'sha256-ngSKajZRlvfoqzHjwnXvOU3Ohx+Ep6Upm2F4ZbG+Zlk='; img-src data: https://faireeh.github.io; frame-src https://form.jotform.com https://submit.jotform.com https://script.google.com https://script.googleusercontent.com; form-action 'none'; base-uri 'none'; object-src 'none'">
 <title>Membership | FAIREEH</title>
 <style>
 :root{
@@ -141,7 +141,7 @@ footer span{font-weight:400;margin-left:14px;color:var(--sub)}
 
     <div id="workspace">
       <nav class="switch" aria-label="Membership options">
-        <a href="#signup" id="joinLink" aria-current="page">
+        <a href="#signup" id="joinLink">
           <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="7" r="3.6"/><path d="M2.5 20v-1a6.5 5 0 0 1 6.5-5q3.2 0 5.1 1.9M18.5 8v7m-3.5-3.5h7"/></svg>
           Sign Up
         </a>
@@ -150,7 +150,7 @@ footer span{font-weight:400;margin-left:14px;color:var(--sub)}
           Log In
         </a>
       </nav>
-      <section id="signupPanel" aria-label="Sign Up">
+      <section id="signupPanel" hidden aria-label="Sign Up">
         <p class="alternative"><a href="https://form.jotform.com/263091527250453" target="_blank" rel="noopener noreferrer">Open the registration form in a new tab ↗</a></p>
         <div class="registration">
           <iframe id="signupFrame" title="FAIREEH membership registration" data-src="https://form.jotform.com/263091527250453" height="1410" referrerpolicy="no-referrer"></iframe>
@@ -163,7 +163,8 @@ footer span{font-weight:400;margin-left:14px;color:var(--sub)}
         <iframe id="memberFrame" title="FAIREEH member login" height="390" data-src="https://script.google.com/macros/s/AKfycbwT51Oy0DG9BL0L8vWuHG0nVFwYLDM31Lxbl8lP9_8VnvVX1AmE3dLMHoAamOSnnjkV/exec?page=member-embed" referrerpolicy="no-referrer" hidden></iframe>
       </section>
       <noscript>
-        <style>.registration,.hint,.switch{display:none}</style>
+        <style>.switch{display:none}</style>
+        <p><a href="https://form.jotform.com/263091527250453">Sign up for FAIREEH</a></p>
         <p><a href="https://script.google.com/macros/s/AKfycbwT51Oy0DG9BL0L8vWuHG0nVFwYLDM31Lxbl8lP9_8VnvVX1AmE3dLMHoAamOSnnjkV/exec">Log in to FAIREEH</a></p>
       </noscript>
 
@@ -213,9 +214,9 @@ footer span{font-weight:400;margin-left:14px;color:var(--sub)}
       return;
     }
     attached = true;
-    note.textContent = 'Loading sign-in…';
+    note.textContent = 'Loading login form…';
     timer = setTimeout(() => {
-      note.textContent = 'Sign-in is taking longer than expected.';
+      note.textContent = 'The login form is taking longer than expected.';
       fallback.hidden = false;
     }, 14000);
     member.src = member.dataset.src;
@@ -306,6 +307,14 @@ footer span{font-weight:400;margin-left:14px;color:var(--sub)}
   });
   window.addEventListener('pageshow', e => { if (e.persisted) location.reload(); });
   signOut.addEventListener('click', endSession);
+  // Hide registration in the click itself, before the next hashchange task.
+  login.addEventListener('click', event => {
+    if (event.defaultPrevented || event.button !== 0 || event.metaKey || event.ctrlKey ||
+        event.shiftKey || event.altKey) return;
+    event.preventDefault();
+    location.hash = '#login';
+    render();
+  });
   window.addEventListener('hashchange', render);
   document.querySelector('.skip').addEventListener('click', e => {
     e.preventDefault();
